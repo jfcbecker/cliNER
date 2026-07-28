@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from cliner.pdf.boundary import narrow_to_section
@@ -77,8 +78,14 @@ def _page_offsets(pages: list[Page]) -> list[int]:
     return offs
 
 
-def emit_for_pdf(pdf_path, segment_fn, extract_fn, index=None, k: int = 5) -> tuple[str, list[str], dict]:
-    """Return (full_text, ann_lines, stats) for one protocol PDF."""
+def emit_for_pdf(pdf_path, segment_fn, extract_fn, index=None, k: int = 3,
+                 concurrency: int = 8) -> tuple[str, list[str], dict]:
+    """Return (full_text, ann_lines, stats) for one protocol PDF.
+
+    Extraction is the bottleneck (one LLM call per criterion), so those calls are
+    fired concurrently — vLLM batches them on the GPU. Everything else (segment,
+    locate, retrieve, emit) is local and stays sequential.
+    """
     pages = extract_pages(pdf_path)
     full_text = "".join(p.text for p in pages)  # must match export_protocol_text
     page_off = _page_offsets(pages)
@@ -95,8 +102,8 @@ def emit_for_pdf(pdf_path, segment_fn, extract_fn, index=None, k: int = 5) -> tu
     lo_pg, hi_pg = min(loc.section_pages), max(loc.section_pages)
     region = (page_off[lo_pg], page_off[min(hi_pg + 2, len(pages))])
 
-    ann_lines: list[str] = []
-    tid = 1
+    # local prep: segment, place, retrieve — keep only criteria we can locate
+    prepared = []  # (cspan, exemplars, criterion)
     for criterion in segment_fn(sec.text):
         stats["criteria"] += 1
         cspan = locate(full_text, criterion, *region)
@@ -104,7 +111,24 @@ def emit_for_pdf(pdf_path, segment_fn, extract_fn, index=None, k: int = 5) -> tu
             stats["criteria_unplaced"] += 1
             continue
         exemplars = [ex for _, ex in index.search(criterion, k=k)] if index is not None else []
-        for etext, etype in extract_fn(criterion, exemplars):
+        prepared.append((cspan, exemplars, criterion))
+
+    # extraction: the LLM calls, fired in parallel (order preserved)
+    def _run(item):
+        cspan, exemplars, criterion = item
+        return cspan, extract_fn(criterion, exemplars)
+
+    if concurrency > 1 and len(prepared) > 1:
+        with ThreadPoolExecutor(max_workers=min(concurrency, len(prepared))) as pool:
+            results = list(pool.map(_run, prepared))
+    else:
+        results = [_run(it) for it in prepared]
+
+    # place each entity in the full text + emit (local, in criterion order)
+    ann_lines: list[str] = []
+    tid = 1
+    for cspan, entities in results:
+        for etext, etype in entities:
             stats["entities"] += 1
             espan = locate(full_text, etext, cspan[0], cspan[1])
             if espan is None:
@@ -130,8 +154,10 @@ def _llm_fns(endpoint: str, model: str):
     from cliner.pdf.segment import SEGMENT_SCHEMA, segment_criteria
     from cliner.serve.vllm_client import make_generate
 
-    seg_gen = make_generate(endpoint, model, guided_json=SEGMENT_SCHEMA, max_tokens=4096)
-    extractor = LLMExtractor(sorted(CANONICAL_ENTITY_TYPES), generate=make_generate(endpoint, model))
+    seg_gen = make_generate(endpoint, model, guided_json=SEGMENT_SCHEMA, max_tokens=3072)
+    # entities per criterion are short -> a tight max_tokens keeps each call cheap
+    ext_gen = make_generate(endpoint, model, max_tokens=512)
+    extractor = LLMExtractor(sorted(CANONICAL_ENTITY_TYPES), generate=ext_gen)
     return (lambda s: segment_criteria(s, seg_gen)), (lambda c, ex: extractor.extract(c, ex))
 
 
@@ -142,7 +168,8 @@ def main() -> None:
     ap.add_argument("--endpoint", default="http://localhost:8000/v1")
     ap.add_argument("--model", default="Qwen/Qwen3-8B")
     ap.add_argument("--index", type=Path, default=ROOT / "data/processed/exemplar_index")
-    ap.add_argument("-k", type=int, default=5)
+    ap.add_argument("-k", type=int, default=3, help="retrieved exemplars per criterion (fewer = cheaper prompt)")
+    ap.add_argument("--concurrency", type=int, default=8, help="parallel extraction requests to vLLM (batches on the GPU)")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--overwrite", action="store_true",
                     help="re-emit protocols even if their .ann already exists (default: resume/skip)")
@@ -164,7 +191,7 @@ def main() -> None:
             n_skip += 1
             continue  # resume: already emitted (use --overwrite to redo)
         try:
-            full_text, ann_lines, stats = emit_for_pdf(pdf, segment_fn, extract_fn, index=index, k=a.k)
+            full_text, ann_lines, stats = emit_for_pdf(pdf, segment_fn, extract_fn, index=index, k=a.k, concurrency=a.concurrency)
         except Exception as e:  # never let one bad PDF kill the whole run
             print(f"{nct}: ERROR {type(e).__name__}: {e}  [skipped]")
             continue
