@@ -70,11 +70,21 @@ class Localization:
     reason: str
 
 
+def _no_text(reason: str) -> Localization:
+    return Localization(ranked=[], section_pages=[], heading_pages=[],
+                        confidence=0.0, needs_review=True, reason=reason)
+
+
 def locate_eligibility(pages: list[Page], pool_path: Path = DEFAULT_POOL) -> Localization:
     page_texts = [p.text for p in pages]
+    if not any(t.strip() for t in page_texts):  # scanned/image-only PDF (no extractable text)
+        return _no_text("no extractable text (scanned PDF?) — needs OCR")
     vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
-    X = vec.fit_transform(page_texts)  # (n_pages, V), L2-normalized rows
-    q = vec.transform([eligibility_profile(pool_path)])  # (1, V)
+    try:
+        X = vec.fit_transform(page_texts)  # (n_pages, V), L2-normalized rows
+        q = vec.transform([eligibility_profile(pool_path)])  # (1, V)
+    except ValueError:  # empty vocabulary (only stop words / no usable tokens)
+        return _no_text("TF-IDF empty vocabulary — scanned/low-text PDF")
     tfidf = (X @ q.T).toarray().ravel()  # cosine similarity of each page to the profile
     tnorm = tfidf / (tfidf.max() + 1e-9)
 

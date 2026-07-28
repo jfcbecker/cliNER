@@ -158,7 +158,11 @@ def main() -> None:
     n_ent = n_rev = 0
     for pdf in pdfs:
         nct = NCT_RE.search(pdf.name).group()
-        full_text, ann_lines, stats = emit_for_pdf(pdf, segment_fn, extract_fn, index=index, k=a.k)
+        try:
+            full_text, ann_lines, stats = emit_for_pdf(pdf, segment_fn, extract_fn, index=index, k=a.k)
+        except Exception as e:  # never let one bad PDF kill the whole run
+            print(f"{nct}: ERROR {type(e).__name__}: {e}  [skipped]")
+            continue
         _write(a.out, nct, full_text, ann_lines)
         n_ent += len(ann_lines)
         n_rev += bool(stats["needs_review"])
