@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from cliner.chia.entity_types import CANONICAL_ENTITY_TYPES
@@ -79,8 +80,16 @@ def load_gold(path: Path) -> list[dict]:
         return [json.loads(line) for line in fh]
 
 
-def evaluate(gold_criteria: list[dict], extractor, index=None, k: int = 5) -> dict:
-    gold_lists, pred_lists = [], []
+def evaluate(gold_criteria: list[dict], extractor, index=None, k: int = 5,
+             concurrency: int = 1, progress: bool = False) -> dict:
+    """Score `extractor` on the gold criteria.
+
+    Retrieval prep (precomputed slice or index search) is local and stays
+    sequential; the per-criterion extract calls are the bottleneck when the
+    extractor is the served LLM, so they're fired concurrently (vLLM batches
+    them on the GPU) while results are kept in criterion order for scoring.
+    """
+    gold_lists, items = [], []  # items: (criterion_text, exemplars)
     for c in gold_criteria:
         gold_lists.append([(e["text"], e["entity_type"]) for e in c["entities"]])
         if "retrieved" in c:  # precomputed (no embedding model needed at run time)
@@ -89,7 +98,36 @@ def evaluate(gold_criteria: list[dict], extractor, index=None, k: int = 5) -> di
             exemplars = [ex for _, ex in index.search(c["text"], k=k, exclude_trial_id=c.get("trial_id"))]
         else:
             exemplars = []
-        pred_lists.append(extractor.extract(c["text"], exemplars))
+        items.append((c["text"], exemplars))
+
+    n = len(items)
+    pred_lists: list = [None] * n
+    done = 0
+
+    def _tick() -> None:
+        nonlocal done
+        done += 1
+        if progress and (done % 25 == 0 or done == n):
+            print(f"\r  extracting… {done}/{n}", end="", flush=True)
+
+    def _one(i: int):
+        text, exemplars = items[i]
+        return i, extractor.extract(text, exemplars)
+
+    if concurrency > 1 and n > 1:
+        with ThreadPoolExecutor(max_workers=min(concurrency, n)) as pool:
+            for fut in as_completed([pool.submit(_one, i) for i in range(n)]):
+                i, pred = fut.result()
+                pred_lists[i] = pred
+                _tick()
+    else:
+        for i in range(n):
+            _, pred = _one(i)
+            pred_lists[i] = pred
+            _tick()
+    if progress:
+        print()
+
     return score(gold_lists, pred_lists)
 
 
@@ -99,6 +137,25 @@ def _print(tag: str, res: dict) -> None:
     print(f"\n== {tag} ==  (gold {res['n_gold']}, pred {res['n_pred']})")
     print(f"  strict (type+text)      P={sp:.3f} R={sr:.3f} F1={sf:.3f}")
     print(f"  relaxed (text only)     P={rp:.3f} R={rr:.3f} F1={rf:.3f}   (gap = typing errors)")
+
+
+def _save_results(name: str, res: dict, config: dict) -> None:
+    """Write the score dict (+ run config) to results/<name>.json."""
+    def prf(t) -> dict:
+        return dict(zip(("precision", "recall", "f1"), (round(x, 4) for x in t)))
+
+    out = ROOT / "results" / f"{name}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        **config,
+        "n_gold": res["n_gold"],
+        "n_pred": res["n_pred"],
+        "strict": prf(res["strict"]),
+        "relaxed_type_agnostic": prf(res["relaxed_type_agnostic"]),
+        "per_type": {t: prf(v) for t, v in sorted(res["per_type"].items())},
+    }
+    out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(f"  saved -> {out.relative_to(ROOT)}")
 
 
 def main() -> None:
@@ -112,20 +169,27 @@ def main() -> None:
     ap.add_argument("--model", default="Qwen/Qwen3-8B")
     ap.add_argument("--index", type=Path, default=ROOT / "data/processed/exemplar_index")
     ap.add_argument("-k", type=int, default=5, help="retrieved exemplars per criterion")
+    ap.add_argument("--concurrency", type=int, default=8,
+                    help="parallel extraction requests to vLLM (llm only; batches on the GPU)")
+    ap.add_argument("--save", type=str, default=None,
+                    help="results/<name>.json to write (default: track_a_<extractor>)")
     a = ap.parse_args()
 
     gold = load_gold(a.gold)
     if a.limit:
         gold = gold[: a.limit]
+    save_name = a.save or f"track_a_{a.extractor}"
+    rel_gold = a.gold.relative_to(ROOT) if a.gold.is_absolute() and ROOT in a.gold.parents else a.gold
 
     if a.extractor == "oracle":
         gl = [[(e["text"], e["entity_type"]) for e in c["entities"]] for c in gold]
         _print("oracle (gold vs gold — scorer self-check)", score(gl, gl))
     elif a.extractor == "dictionary":
-        res = evaluate(gold, DictionaryExtractor(a.pool))
+        res = evaluate(gold, DictionaryExtractor(a.pool), progress=True)
         _print("dictionary baseline (no-GPU floor)", res)
         top = sorted(res["per_type"].items(), key=lambda kv: -kv[1][2])[:5]
         print("  best per-type F1:", ", ".join(f"{t}={f:.2f}" for t, (_, _, f) in top))
+        _save_results(save_name, res, {"extractor": "dictionary", "gold": str(rel_gold)})
     else:  # llm — frozen Qwen few-shot (needs the served model)
         from cliner.serve.vllm_client import make_generate
         from cliner.eval.extractors import LLMExtractor
@@ -137,8 +201,10 @@ def main() -> None:
             from cliner.embed.index import ExemplarIndex
 
             index = ExemplarIndex.load(a.index)
-        res = evaluate(gold, ext, index=index, k=a.k)
+        res = evaluate(gold, ext, index=index, k=a.k, concurrency=a.concurrency, progress=True)
         _print(f"frozen Qwen few-shot (k={a.k}, {a.model})", res)
+        _save_results(save_name, res, {"extractor": "llm", "model": a.model,
+                                       "k": a.k, "gold": str(rel_gold)})
 
 
 if __name__ == "__main__":
