@@ -144,6 +144,8 @@ def main() -> None:
     ap.add_argument("--index", type=Path, default=ROOT / "data/processed/exemplar_index")
     ap.add_argument("-k", type=int, default=5)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--overwrite", action="store_true",
+                    help="re-emit protocols even if their .ann already exists (default: resume/skip)")
     a = ap.parse_args()
 
     from cliner.embed.index import ExemplarIndex
@@ -155,9 +157,12 @@ def main() -> None:
     if a.limit:
         pdfs = pdfs[: a.limit]
 
-    n_ent = n_rev = 0
+    n_ent = n_rev = n_skip = 0
     for pdf in pdfs:
         nct = NCT_RE.search(pdf.name).group()
+        if (a.out / "ann" / f"{nct}.ann").exists() and not a.overwrite:
+            n_skip += 1
+            continue  # resume: already emitted (use --overwrite to redo)
         try:
             full_text, ann_lines, stats = emit_for_pdf(pdf, segment_fn, extract_fn, index=index, k=a.k)
         except Exception as e:  # never let one bad PDF kill the whole run
@@ -168,7 +173,9 @@ def main() -> None:
         n_rev += bool(stats["needs_review"])
         print(f"{nct}: {stats['criteria']} criteria, {len(ann_lines)} entities"
               + (f"  [review]" if stats["needs_review"] else ""))
-    print(f"\nwrote {len(pdfs)} protocols ({n_ent} entities, {n_rev} flagged) -> {a.out}/{{txt,ann}}")
+    print(f"\nemitted {len(pdfs) - n_skip} protocols ({n_ent} entities, {n_rev} flagged)"
+          + (f", skipped {n_skip} already-done" if n_skip else "")
+          + f" -> {a.out}/{{txt,ann}}")
 
 
 if __name__ == "__main__":
