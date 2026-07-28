@@ -1,0 +1,24 @@
+T1	Person 0 7	Veteran
+T2	Visit 34 82	Veterans Health Administration healthcare system
+T3	Person 84 87	Age
+T4	Value 88 96	18 years
+T5	Condition 121 142	chronic heart failure
+T6	Measurement 144 176	American Heart Association Stage
+T7	Value 177 180	C-D
+T8	Measurement 182 186	LVEF
+T9	Value 187 191	<45%
+T10	Negation 193 195	No
+T11	Qualifier 196 202	change
+T12	Drug 213 232	cardiac medications
+T13	Temporal 233 267	for 4 weeks prior to randomization
+T14	Reference_point 254 267	randomization
+T16	Condition 354 377	obstructive sleep apnea
+T17	Condition 325 332;366 377	central sleep apnea
+T18	Condition 336 349;366 377	mixed central sleep apnea
+T19	Qualifier 318 324	severe
+T20	Qualifier 306 314	Moderate
+T21	Measurement 393 413	apnea-hypopnea index
+T22	Measurement 415 418	AHI
+T23	Value 420 439	15 events per hour,
+T24	Measurement 447 458	central AHI
+T25	Value 459 473	>5 events/hour

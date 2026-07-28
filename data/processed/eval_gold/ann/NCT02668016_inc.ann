@@ -1,0 +1,13 @@
+T1	Person 0 4	Aged
+T2	Value 5 22	18 years or older
+T3	Multiplier 41 52	one or more
+T4	Drug 53 60	statins
+T6	Condition 130 142	side effects
+T7	Temporal 143 171	within 2 weeks of initiation
+T8	Reference_point 161 171	initiation
+T9	Condition 182 192	indication
+T10	Drug 197 204	statins
+T11	Observation 230 266	prevention of cardiovascular disease
+T12	Qualifier 220 229	secondary
+T13	Qualifier 209 216	primary
+T14	Condition 270 283	dyslipidaemia

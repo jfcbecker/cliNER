@@ -1,0 +1,15 @@
+T1	Condition 11 24	renal failure
+T2	Condition 37 44	allergy
+T3	Drug 48 54	iodine
+T4	Drug 58 67	shellfish
+T6	Procedure 78 98	spine fusion surgery
+T7	Temporal 69 77	previous
+T8	Qualifier 111 119	elective
+T9	Qualifier 120 135	posterior spine
+T10	Procedure 136 172	single-level instrumentation surgery
+T11	Qualifier 185 199	anterior spine
+T12	Procedure 200 235	multi-level instrumentation surgery
+T13	Temporal 100 110	undergoing
+T14	Temporal 174 184	undergoing
+T15	Drug 245 259	antibiotic use
+T16	Temporal 237 244	current

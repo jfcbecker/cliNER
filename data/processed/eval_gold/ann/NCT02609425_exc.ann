@@ -1,0 +1,12 @@
+T1	Condition 17 34	esophageal cancer
+T2	Negation 42 45	not
+T3	Observation 64 73	candidate
+T4	Negation 84 87	not
+T5	Observation 97 106	candidate
+T6	Procedure 55 63	surgical
+T7	Qualifier 115 135	Ivor Lewis technique
+T8	Procedure 139 152	esophagectomy
+T9	Condition 159 184	intrathoracic anastomosis
+T10	Qualifier 154 184	with intrathoracic anastomosis
+T11	Value 200 218	less than 18 years
+T12	Person 222 225	age

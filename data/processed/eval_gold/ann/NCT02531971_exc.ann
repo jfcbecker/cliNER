@@ -1,0 +1,45 @@
+T2	Person 193 200	Smokers
+T4	Condition 494 531	chronic obstructive pulmonary disease
+T5	Condition 535 549	cor pulmonale,
+T6	Condition 567 596	decreased respiratory reserve
+T7	Condition 598 605	hypoxia
+T8	Condition 607 618	hypercapnia
+T9	Condition 635 657	respiratory depression
+T10	Measurement 694 708	HIV serologies
+T11	Measurement 675 686;698 708	Hepatitis B serologies
+T12	Measurement 675 684;688 689;698 708	Hepatitis C serologies
+T14	Value 666 674	positive
+T15	Measurement 719 744	urine drug screening test
+T16	Value 710 718	Positive
+T19	Drug 1546 1574	monoamine oxidase inhibitors
+T20	Temporal 1575 1597	21 days prior to study
+T21	Reference_point 1592 1597	study
+T22	Drug 1648 1659	pentazocine
+T23	Drug 1661 1671	nalbuphine
+T24	Drug 1675 1686	butorphanol
+T25	Drug 1709 1722	buprenorphine
+T26	Drug 1751 1767	anticholinergics
+T29	Condition 2112 2128	hypersensitivity
+T30	Drug 2132 2140	fentanyl
+T31	Drug 2142 2150	morphine
+T32	Drug 2152 2159	codeine
+T33	Drug 2161 2172	hydrocodone
+T34	Drug 2174 2187	hydromorphone
+T35	Drug 2189 2198	oxycodone
+T36	Drug 2200 2211	oxymorphone
+T37	Drug 2213 2223	naltrexone
+T38	Drug 2227 2235	naloxone
+T39	Device 2278 2282	TDDS
+T40	Device 2284 2313	polyester/ethyl vinyl acetate
+T41	Device 2315 2336	polyacrylate adhesive
+T42	Device 2338 2355	silicone adhesive
+T43	Device 2357 2371	dimethicone NF
+T44	Device 2376 2386	polyolefin
+T47	Condition 2409 2422	schizophrenia
+T48	Condition 2432 2459	major psychiatric diagnosis
+T49	Condition 2463 2477	mental illness
+T50	Condition 2484 2500	major depression
+T51	Condition 2547 2556	addiction
+T52	Condition 2560 2565	abuse
+T53	Qualifier 2539 2546	alcohol
+T54	Qualifier 2531 2535	drug

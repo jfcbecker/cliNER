@@ -1,0 +1,13 @@
+T1	Person 16 21	women
+T2	Person 12 15	old
+T3	Value 1 11	18-40 year
+T4	Measurement 30 44	Amsel criteria
+T5	Measurement 49 61	Nugent score
+T6	Value 23 26	BV+
+T7	Condition 76 78	BV
+T8	Condition 23 25	BV
+T9	Temporal 79 100	in the prior 6 months
+T11	Observation 102 116	Willing to use
+T15	Drug 121 129	NuvaRing
+T13	Observation 238 262	written informed consent
+T16	Observation 217 262	Capable of providing written informed consent

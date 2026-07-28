@@ -1,0 +1,8 @@
+{
+  "backend": "sbert",
+  "model": "sentence-transformers/all-mpnet-base-v2",
+  "dim": 768,
+  "count": 2832,
+  "normalized": true,
+  "pool": "/home/jeremie/cliNER/data/processed/chia_exemplar_pool.jsonl"
+}

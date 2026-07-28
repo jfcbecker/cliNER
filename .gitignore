@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Raw data — large / re-fetchable, kept out of git
+#   PDFs (~331 MB) and the raw Chia corpus; re-fetch or upload separately.
+/data/chia_without_scope/
+/data/chia_nopdf/
+/data/chia_withpdf/
+
+# Regenerable processed artifacts
+/data/processed/eval_system/
+/data/processed/eligibility_sections/
+
+# Kept in git (small, needed on Lightning): everything else under data/processed/
+#   exemplar_index/, chia_exemplar_pool.jsonl, testset_gold_criteria*.jsonl, eval_gold/

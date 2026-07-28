@@ -1,0 +1,11 @@
+T1	Observation 10 15	smoke
+T2	Multiplier 16 45	at least ten cigarettes a day
+T3	Observation 57 64	smoking
+T4	Temporal 69 86	at least one year
+T5	Condition 106 119	schizophrenia
+T6	Condition 121 145	schizoaffective disorder
+T7	Condition 158 176	psychotic disorder
+T9	Person 299 302	age
+T10	Value 272 295	between 18 and 70 years
+T12	Measurement 379 408	Montreal Cognitive Assessment
+T13	Value 359 371	26 or higher

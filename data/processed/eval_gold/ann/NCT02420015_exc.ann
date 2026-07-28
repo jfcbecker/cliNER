@@ -1,0 +1,8 @@
+T1	Condition 18 41	myocardial infarction i
+T2	Temporal 47 60	past 6 months
+T3	Condition 69 85	contraindication
+T4	Procedure 89 92	NRT
+T6	Condition 278 286	pregnant
+T7	Condition 316 329	manic episode
+T9	Person 443 453	imprisoned
+T10	Observation 460 487	psychiatric hospitalization

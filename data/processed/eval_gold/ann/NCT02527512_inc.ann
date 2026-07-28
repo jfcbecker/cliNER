@@ -1,0 +1,8 @@
+T1	Person 0 3	Age
+T2	Value 4 17	3 to 18 years
+T3	Temporal 18 35	on day of surgery
+T4	Condition 50 66	spinal deformity
+T5	Temporal 68 78	undergoing
+T6	Qualifier 79 87	elective
+T7	Qualifier 88 103	posterior spine
+T8	Procedure 104 139	multi-level instrumentation surgery

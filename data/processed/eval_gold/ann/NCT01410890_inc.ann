@@ -1,0 +1,11 @@
+T2	Condition 140 161	GAA enzyme deficiency
+T3	Qualifier 167 171	skin
+T4	Qualifier 173 178	blood
+T5	Qualifier 183 196	muscle tissue
+T6	Multiplier 204 205	2
+T7	Observation 216 234	GAA gene mutations
+T9	Condition 256 269	Pompe disease
+T10	Person 237 243	Infant
+T11	Person 248 255	toddler
+T15	Drug 945 963	alglucosidase alfa
+T16	Temporal 964 985	for at least 6 months

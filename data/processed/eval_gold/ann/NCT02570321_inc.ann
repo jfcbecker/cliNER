@@ -1,0 +1,10 @@
+T1	Condition 0 13	Corneal ulcer
+T2	Measurement 22 27	smear
+T4	Qualifier 48 56	bacteria
+T5	Qualifier 60 78	filamentous fungus
+T6	Value 28 36	positive
+T7	Measurement 80 101	Pinhole visual acuity
+T8	Value 102 118	worse than 20/70
+T9	Drug 165 190	antimicrobial medications
+T10	Person 208 211	Age
+T11	Value 212 225	over 18 years

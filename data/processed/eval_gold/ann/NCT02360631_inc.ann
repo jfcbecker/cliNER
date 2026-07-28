@@ -1,0 +1,7 @@
+T1	Person 16 32	African American
+T2	Observation 34 40	Smokes
+T3	Multiplier 41 62	= 1 cigarette per day
+T4	Observation 70 75	Smoke
+T5	Multiplier 79 108	= 25 days of the past 30 days
+T7	Mood 133 143	Interested
+T8	Observation 147 163	quitting smoking

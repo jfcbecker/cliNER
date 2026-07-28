@@ -1,0 +1,13 @@
+T1	Person 9 13	aged
+T2	Value 14 31	7 years and older
+T4	Condition 166 182	plaque psoriasis
+T5	Qualifier 159 165	stable
+T6	Measurement 209 226	body surface area
+T7	Negation 228 237	excluding
+T8	Condition 238 242	face
+T9	Condition 247 252	scalp
+T10	Value 203 208	= 10%
+T13	Measurement 255 289	Physicians Global Assessment score
+T14	Value 293 294	3
+T15	Value 298 299	4
+T16	Temporal 300 311	at baseline

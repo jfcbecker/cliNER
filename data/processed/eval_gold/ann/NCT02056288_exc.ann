@@ -1,0 +1,16 @@
+T1	Condition 0 19	Pulseless extremity
+T2	Condition 21 50	Compromised neurologic status
+T3	Qualifier 113 118;87 93	nerve radial
+T4	Qualifier 113 118;95 100	nerve ulnar
+T5	Qualifier 106 118	median nerve
+T7	Condition 127 134	allergy
+T8	Drug 138 155	local anesthetics
+T9	Negation 160 163	Not
+T10	Mood 164 177	scheduled for
+T11	Procedure 178 220	closed reduction with percutaneous pinning
+T12	Procedure 227 245	general anesthesia
+T13	Condition 247 265	Bleeding diathesis
+T14	Measurement 267 316	American Society of Anesthesiologist (ASA) status
+T15	Value 317 328	4 or higher
+T16	Condition 331 342	Sleep apnea
+T17	Procedure 346 361	polysomnography

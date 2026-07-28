@@ -1,0 +1,5 @@
+T2	Qualifier 20 30	ambulatory
+T1	Procedure 31 43	hand surgery
+T3	Condition 48 61	carpal tunnel
+T4	Condition 66 80	trigger finger
+T6	Procedure 88 104	local anesthesia

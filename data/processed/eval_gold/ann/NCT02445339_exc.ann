@@ -1,0 +1,34 @@
+T1	Qualifier 0 6	Active
+T2	Condition 7 24	opioid dependence
+T3	Qualifier 26 31	Acute
+T4	Qualifier 35 42	chronic
+T5	Condition 43 47	pain
+T7	Procedure 58 74	opioid treatment
+T8	Condition 76 94	Acute liver injury
+T9	Measurement 96 133	liver aminotransferase concentrations
+T10	Value 134 168	>5 times the upper limit of normal
+T12	Condition 171 187	Health condition
+T13	Qualifier 188 219	considered unsafe for inclusion
+T15	Observation 290 312	willingness to consent
+T16	Negation 270 277	Lack of
+T17	Observation 278 286;302 312	capacity to consent
+T19	Condition 355 373	alcohol dependence
+T20	Procedure 335 350	pharmacotherapy
+T21	Temporal 314 323	Currently
+T22	Negation 375 388	not including
+T23	Procedure 389 398	treatment
+T24	Condition 402 435	acute alcohol withdrawal syndrome
+T25	Temporal 438 446	Previous
+T26	Qualifier 447 458	significant
+T27	Condition 459 475	adverse reaction
+T28	Drug 479 489	naltrexone
+T29	Drug 493 500	diluent
+T31	Condition 502 510	Pregnant
+T32	Condition 512 519	nursing
+T33	Negation 524 527	not
+T34	Procedure 555 568	birth control
+T35	Qualifier 534 551	effective methods
+T36	Person 570 579	Prisoners
+T37	Qualifier 595 630	Office of Human Research Protection
+T38	Temporal 632 657	at the time of enrollment
+T39	Reference_point 635 657	the time of enrollment

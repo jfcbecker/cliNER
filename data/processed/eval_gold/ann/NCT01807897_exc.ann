@@ -1,0 +1,37 @@
+T1	Observation 0 15	Hospitalization
+T2	Condition 20 42	acute decompensated HF
+T3	Temporal 43 66	within previous 30 days
+T4	Observation 68 83	Hospitalization
+T5	Condition 88 109	myocardial infarction
+T6	Procedure 113 128	cardiac surgery
+T7	Temporal 129 152	within previous 90 days
+T9	Device 168 198	left ventricular assist device
+T10	Procedure 211 232	heart transplantation
+T11	Condition 252 264	hypertension
+T12	Qualifier 234 251	Poorly controlled
+T13	Condition 296 304	diabetes
+T14	Qualifier 278 295	Poorly controlled
+T15	Measurement 306 311	HbA1c
+T16	Value 312 317	> 9.0
+T17	Condition 327 340	renal failure
+T18	Qualifier 320 326	Severe
+T19	Measurement 346 382	estimated glomerular filtration rate
+T20	Value 383 393	<30 ml/min
+T21	Condition 401 407	stroke
+T22	Condition 413 434	functional impairment
+T24	Condition 604 620	chronic insomnia
+T25	Observation 642 656	sleep duration
+T26	Value 657 665	<4 hours
+T27	Condition 674 692	daytime sleepiness
+T28	Measurement 705 729	Epworth Sleepiness Scale
+T29	Value 730 748	score 18 or higher
+T31	Measurement 872 896	oxyhemoglobin saturation
+T32	Qualifier 864 871	resting
+T33	Qualifier 858 863	Awake
+T34	Value 897 901	<89%
+T35	Condition 903 912	Pregnancy
+T37	Device 1024 1055	positive airway pressure device
+T38	Device 1081 1114	bi-level positive airway pressure
+T39	Device 1067 1077;1099 1114	continuous airway pressure
+T40	Device 1118 1144	adaptive servo-ventilation
+T41	Procedure 1149 1176	supplemental oxygen therapy

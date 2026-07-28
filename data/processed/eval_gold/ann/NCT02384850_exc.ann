@@ -1,0 +1,46 @@
+T3	Procedure 137 164	systemic anticancer therapy
+T4	Temporal 165 191	≤ 3 weeks prior to cycle 1
+T5	Reference_point 184 191	cycle 1
+T6	Condition 232 243;250 259	Hepatitis B infection
+T7	Condition 232 241;248 259	Hepatitis C infection
+T8	Negation 264 267	NOT
+T9	Condition 221 230	infection
+T10	Temporal 214 220	active
+T11	Qualifier 201 213	Uncontrolled
+T13	Condition 301 314	HIV infection
+T14	Condition 319 332	Renal failure
+T15	Procedure 343 356	haemodialysis
+T16	Procedure 360 379	peritoneal dialysis
+T18	Condition 401 409	pregnant
+T19	Condition 413 427	breast-feeding
+T22	Condition 472 505	obstructed gastrointestinal tract
+T23	Condition 460 468;483 505	diseased gastrointestinal tract
+T25	Qualifier 446 459	significantly
+T28	Condition 507 520	malabsorption
+T29	Condition 535 543	vomiting
+T30	Qualifier 522 534	uncontrolled
+T31	Condition 547 555	diarrhea
+T32	Condition 569 606	inability to swallow oral medications
+T34	Condition 635 649	CNS metastasis
+T36	Qualifier 623 634	symptomatic
+T37	Procedure 687 706	anti-cancer therapy
+T38	Temporal 678 686	previous
+T39	Procedure 735 742	surgery
+T40	Condition 710 729	incomplete recovery
+T41	Drug 758 769	oxaliplatin
+T42	Qualifier 758 777	oxaliplatin-induced
+T43	Condition 778 799	peripheral neuropathy
+T44	Condition 653 672	Unresolved toxicity
+T46	Temporal 836 891	within the 12 months prior to study drug administration
+T47	Reference_point 866 891	study drug administration
+T48	Condition 893 914	myocardial infarction
+T49	Condition 923 938	unstable angina
+T50	Condition 916 922;932 938	severe angina
+T51	Condition 940 948;960 979	coronary artery bypass graft
+T52	Condition 949 979	peripheral artery bypass graft
+T53	Condition 981 1017	symptomatic congestive heart failure
+T54	Condition 1019 1043	cerebrovascular accident
+T55	Condition 1047 1072	transient ischemic attack
+T56	Condition 1074 1092	pulmonary embolism
+T57	Condition 1094 1114	deep vein thrombosis
+T58	Condition 1119 1145	other thromboembolic event

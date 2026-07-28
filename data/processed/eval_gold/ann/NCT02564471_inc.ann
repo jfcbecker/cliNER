@@ -1,0 +1,8 @@
+T3	Person 142 146	Male
+T4	Person 150 156	female
+T5	Person 158 162	aged
+T6	Value 163 181	= 18 to = 60 years
+T7	Temporal 182 201	on day of inclusion
+T8	Condition 207 226	good general health
+T9	Temporal 236 251	medical history
+T10	Procedure 256 269	physical exam

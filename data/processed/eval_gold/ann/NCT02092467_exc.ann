@@ -1,0 +1,7 @@
+T1	Temporal 11 17	recent
+T2	Temporal 0 7	Current
+T3	Condition 18 27	infection
+T5	Qualifier 29 51	Clinically significant
+T6	Condition 52 76	laboratory abnormalities
+T7	Procedure 52 62	laboratory
+T8	Condition 78 87	Pregnancy

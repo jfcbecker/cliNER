@@ -1,0 +1,14 @@
+T1	Condition 8 17	pregnancy
+T2	Observation 19 51	Desire/intent to become pregnant
+T3	Condition 43 51	pregnant
+T4	Temporal 52 80	over the course of the study
+T5	Person 82 87	Women
+T6	Temporal 96 124	less than 6 weeks postpartum
+T7	Reference_point 114 124	postpartum
+T8	Procedure 147 169	hormonal contraceptive
+T9	Observation 126 169	Contraindications to hormonal contraceptive
+T10	Condition 215 235	deep vein thrombosis
+T11	Person 248 253	women
+T12	Observation 237 244	smoking
+T13	Value 254 273	older than 35 years
+T15	Procedure 283 286	IUD

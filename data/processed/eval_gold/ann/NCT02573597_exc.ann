@@ -1,0 +1,13 @@
+T1	Measurement 10 19	gestation
+T2	Value 0 9	<37 weeks
+T3	Procedure 25 41	Cesarean Section
+T4	Condition 43 61	Multiple Gestation
+T5	Observation 21 24	H/o
+T6	Condition 63 76	Pre-eclampsia
+T7	Drug 78 87	Narcotics
+T8	Temporal 88 136	within 3 hours prior to labor epidural placement
+T9	Procedure 112 136	labor epidural placement
+T10	Reference_point 112 136	labor epidural placement
+T11	Condition 138 150	Chronic Pain
+T12	Multiplier 166 173	chronic
+T13	Drug 174 180	opiate

@@ -1,0 +1,11 @@
+T1	Procedure 17 43	trans-jugular liver biopsy
+T2	Temporal 44 79	the day of the ultrasound procedure
+T3	Reference_point 59 79	ultrasound procedure
+T4	Procedure 59 79	ultrasound procedure
+T5	Value 85 102	at least 21 years
+T6	Person 106 109	age
+T7	Condition 115 131	medically stable
+T8	Person 139 145	female
+T9	Condition 149 172	child-bearing potential
+T10	Condition 186 194	negative
+T11	Measurement 195 209	pregnancy test

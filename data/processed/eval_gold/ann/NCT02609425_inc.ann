@@ -1,0 +1,6 @@
+T1	Condition 18 35	esophageal cancer
+T2	Observation 51 61	candidates
+T3	Qualifier 66 84	minimally invasive
+T4	Qualifier 85 99	robot assisted
+T5	Qualifier 100 110	Ivor Lewis
+T6	Procedure 111 130	esophagogastrectomy

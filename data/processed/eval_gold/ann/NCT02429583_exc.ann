@@ -1,0 +1,32 @@
+T1	Procedure 13 20	vaccine
+T2	Temporal 21 58	within a month prior to study vaccine
+T3	Reference_point 45 58	study vaccine
+T4	Measurement 69 83	serum antibody
+T5	Qualifier 92 112	Hep B surface antige
+T6	Qualifier 121 144	core Hep B core antigen
+T8	Value 60 68	Positive
+T9	Measurement 146 149	HIV
+T10	Value 150 158	positive
+T11	Measurement 164 167	HCV
+T12	Value 168 176	negative
+T13	Temporal 198 222	History of HCV infection
+T16	Condition 607 623	immunodeficiency
+T17	Condition 627 645	autoimmune disease
+T18	Negation 647 661	in addition to
+T19	Condition 662 675	HCV infection
+T20	Drug 710 727	systemic steroids
+T21	Procedure 737 765	immunomodulatory medications
+T22	Procedure 776 798	anticancer medications
+T23	Procedure 803 824	antiviral medications
+T25	Condition 937 945	diabetes
+T26	Condition 947 970	coronary artery disease
+T27	Condition 972 993	rheumatologic illness
+T28	Condition 995 1005	malignancy
+T29	Condition 1007 1022	substance abuse
+T31	Procedure 1164 1187	Hepatitis B vaccination
+T32	Person 1192 1196	Male
+T33	Person 1200 1206	female
+T34	Value 1207 1226	< 18 and > 62 years
+T35	Person 1230 1233	age
+T37	Condition 1272 1293	Hepatitis B infection
+T38	Condition 1339 1348	cirrhosis

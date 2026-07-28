@@ -1,0 +1,19 @@
+T1	Observation 9 33	admitted to the hospital
+T2	Condition 56 73	medical illnesses
+T3	Qualifier 48 55	chronic
+T4	Qualifier 39 44	acute
+T6	Condition 104 120	surgical illness
+T7	Condition 124 130	trauma
+T8	Qualifier 94 103	emergency
+T9	Qualifier 81 89	elective
+T13	Condition 149 173	Type 2 diabetes mellitus
+T14	Value 178 187	>3 months
+T15	Procedure 209 213	diet
+T16	Drug 240 264	oral antidiabetic agents
+T17	Drug 293 300	insulin
+T18	Drug 266 289;301 308	non-insulin injectables therapy
+T19	Measurement 310 330	Blood glucose levels
+T20	Value 339 361	>140 mg and <400 mg/dL
+T21	Negation 362 369	without
+T22	Qualifier 370 389	laboratory evidence
+T23	Condition 393 414	diabetic ketoacidosis

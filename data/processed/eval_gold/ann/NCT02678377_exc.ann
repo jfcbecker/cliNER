@@ -1,0 +1,13 @@
+T1	Condition 11 24	recurrent UTI
+T2	Multiplier 37 42	three
+T3	Measurement 43 50	culture
+T4	Temporal 63 84	within last 12 months
+T5	Condition 96 117	neuromuscular disease
+T6	Procedure 182 198	prolapse surgery
+T7	Procedure 209 229	incontinence surgery
+T8	Drug 246 272	anticholinergic medication
+T9	Temporal 280 292	last 2 month
+T10	Qualifier 304 321	bladder injection
+T11	Drug 327 345	onabotulinumtoxinA
+T12	Person 347 355	Prisoner
+T13	Condition 364 373	Pregnancy

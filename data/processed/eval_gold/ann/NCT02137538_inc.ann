@@ -1,0 +1,13 @@
+T1	Temporal 0 7	Current
+T2	Measurement 8 14	height
+T3	Value 15 39	less than 5th percentile
+T5	Measurement 48 70	Predicted adult height
+T6	Qualifier 81 89	bone age
+T7	Value 91 126	more than 10 cm below target height
+T8	Qualifier 128 147	mid parental height
+T9	Observation 150 169	Evidence of puberty
+T10	Measurement 190 215	serum luteinizing hormone
+T11	Condition 171 185	physical signs
+T12	Value 216 226	> 0.3 IU/L
+T13	Measurement 231 243	testosterone
+T14	Value 244 254	> 15 ng/dl

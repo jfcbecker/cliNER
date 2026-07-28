@@ -1,0 +1,28 @@
+T1	Condition 6 13	allergy
+T2	Condition 17 33	hypersensitivity
+T3	Drug 46 61	dexmedetomidine
+T5	Condition 63 80	Organ dysfunction
+T6	Condition 88 103	hepatic failure
+T7	Condition 107 115	leukemia
+T8	Condition 82 87;96 103	renal failure
+T10	Condition 118 133	Cardiac disease
+T11	Qualifier 135 145	congenital
+T12	Qualifier 149 157	acquired
+T14	Condition 170 191	thoracic malformation
+T15	Condition 160 166;179 191	Airway malformation
+T16	Condition 193 207	Cerebral palsy
+T17	Condition 209 218	Hypotonia
+T18	Drug 229 242	premedication
+T19	Mood 220 228	Need for
+T20	Temporal 244 251	Current
+T21	Temporal 252 258	recent
+T22	Condition 259 286	upper respiratory infection
+T23	Temporal 288 326	within four weeks prior to the surgery
+T24	Reference_point 315 326	the surgery
+T25	Procedure 319 326	surgery
+T27	Condition 329 335	Asthma
+T28	Condition 337 344	Allergy
+T29	Condition 348 359	intolerance
+T30	Drug 363 372	clonidine
+T31	Observation 374 402	Non-English speaking parents
+T32	Observation 374 394;403 411	Non-English speaking patients

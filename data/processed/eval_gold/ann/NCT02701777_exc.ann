@@ -1,0 +1,35 @@
+T1	Qualifier 0 12	Uncontrolled
+T2	Condition 13 29	medical problems
+T3	Condition 40 49;80 87	pulmonary disease
+T4	Condition 51 65;80 87	cardiovascular disease
+T5	Condition 69 87	orthopedic disease
+T7	Condition 143 163	exercise intolerance
+T8	Condition 93 113	debilitating disease
+T9	Temporal 114 130	prior to the SCI
+T10	Reference_point 123 130	the SCI
+T11	Qualifier 165 174	Premorbid
+T12	Temporal 176 183	ongoing
+T13	Condition 184 200	major depression
+T14	Condition 204 213	psychosis
+T15	Condition 215 239	altered cognitive status
+T17	Condition 252 263	head injury
+T18	Condition 267 273	stroke
+T19	Device 275 295	Metal plate in skull
+T20	Condition 308 316	seizures
+T21	Temporal 241 248	History
+T23	Temporal 297 304	History
+T24	Drug 328 380	drugs acting primarily on the central nervous system
+T25	Qualifier 388 415	lower the seizure threshold
+T26	Condition 434 442	Pregnant
+T27	Person 443 450	females
+T28	Condition 460 476	cord compression
+T29	Condition 482 488	syrinx
+T30	Qualifier 496 507	spinal cord
+T31	Condition 557 572	spinal stenosis
+T32	Condition 529 548	spinal cord disease
+T33	Condition 574 586	spina bifida
+T34	Condition 588 590	MS
+T35	Condition 595 609	herniated disk
+T37	Device 628 642	scalp shrapnel
+T38	Device 644 661	cochlear implants
+T39	Device 666 680	aneurysm clips

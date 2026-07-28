@@ -1,0 +1,8 @@
+T1	Person 21 24	age
+T2	Value 25 33;9 17	or older 18 years
+T3	Multiplier 39 41	>3
+T4	Observation 42 57	unformed stools
+T5	Temporal 58 66	24 hours
+T6	Measurement 81 91	stool test
+T7	Value 72 80	positive
+T8	Qualifier 96 108	C. difficile

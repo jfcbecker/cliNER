@@ -1,0 +1,28 @@
+{
+  "ann_dir": "/home/jeremie/cliNER/data/chia_withpdf/trainset",
+  "sections": 380,
+  "sections_without_txt": 0,
+  "criteria": 2832,
+  "criteria_without_entities": 399,
+  "entities_in_pool": 9466,
+  "entities_dropped_mismatch": 138,
+  "canonical_only": true,
+  "entity_types": {
+    "Condition": 2584,
+    "Drug": 1038,
+    "Qualifier": 924,
+    "Temporal": 902,
+    "Value": 860,
+    "Procedure": 805,
+    "Measurement": 698,
+    "Person": 383,
+    "Observation": 306,
+    "Reference_point": 268,
+    "Negation": 208,
+    "Multiplier": 168,
+    "Mood": 160,
+    "Device": 107,
+    "Visit": 55
+  },
+  "output": "/home/jeremie/cliNER/data/processed/chia_exemplar_pool.jsonl"
+}

@@ -1,0 +1,28 @@
+{
+  "ann_dir": "data/chia_withpdf/testset",
+  "sections": 100,
+  "sections_without_txt": 0,
+  "criteria": 669,
+  "criteria_without_entities": 112,
+  "entities_in_pool": 2150,
+  "entities_dropped_mismatch": 0,
+  "canonical_only": true,
+  "entity_types": {
+    "Condition": 637,
+    "Value": 213,
+    "Qualifier": 199,
+    "Drug": 197,
+    "Procedure": 194,
+    "Measurement": 188,
+    "Temporal": 174,
+    "Person": 94,
+    "Observation": 75,
+    "Reference_point": 42,
+    "Multiplier": 33,
+    "Negation": 33,
+    "Mood": 32,
+    "Device": 32,
+    "Visit": 7
+  },
+  "output": "data/processed/testset_gold_criteria.jsonl"
+}

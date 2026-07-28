@@ -1,0 +1,9 @@
+T1	Person 0 3	Men
+T2	Person 7 12	women
+T3	Person 29 32	old
+T4	Value 14 28	18 to 65 years
+T5	Measurement 40 43	BMI
+T6	Value 47 66	35 kg/m2 or greater
+T7	Procedure 90 107	bariatric surgery
+T8	Procedure 109 112	VSG
+T9	Procedure 117 121	RYGB

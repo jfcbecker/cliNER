@@ -1,0 +1,81 @@
+T1	Condition 0 18	Richter's syndrome
+T2	Condition 20 38	Burkitt's lymphoma
+T3	Condition 43 64	Burkitt-like Lymphoma
+T4	Condition 78 83	DLBCL
+T5	Condition 89 103	Follicular NHL
+T6	Procedure 126 136	transplant
+T7	Procedure 142 160	stem cell infusion
+T8	Temporal 161 168;222 230	90 days of Day 1
+T9	Temporal 172 178	active
+T10	Procedure 179 206	graft-versus-host treatment
+T11	Temporal 207 230	within 8 weeks of Day 1
+T12	Drug 252 266	SYK inhibitors
+T13	Procedure 239 246	therapy
+T14	Temporal 233 238	Prior
+T15	Temporal 120 125	Prior
+T16	Drug 292 315	strong CYP3A4 inhibitor
+T17	Drug 292 305;317 324	strong CYP3A4 inducer
+T18	Drug 326 345	acid reducing agent
+T19	Drug 347 369	Proton pump inhibitors
+T20	Condition 377 412	lymphomatous involvement of the CNS
+T22	Measurement 438 452	NCI CTCAE v4.0
+T23	Value 453 462	≥ Grade 2
+T24	Condition 473 494	drug-related toxicity
+T25	Temporal 464 472	previous
+T26	Condition 503 511	alopecia
+T27	Negation 496 502	except
+T28	Condition 513 531	erectile impotence
+T29	Condition 533 544	hot flashes
+T30	Condition 546 552	libido
+T31	Condition 554 564	neuropathy
+T33	Drug 574 593	monoclonal antibody
+T34	Drug 595 615	radioimmunoconjugate
+T35	Drug 617 640	antibody drug conjugate
+T36	Procedure 642 654	phototherapy
+T37	Procedure 656 668	radiotherapy
+T38	Procedure 670 682	chemotherapy
+T39	Procedure 684 697	immunotherapy
+T40	Procedure 699 724	immunosuppressive therapy
+T41	Temporal 744 758;786 794	within 3 weeks of Day 1
+T42	Drug 766 777	alemtuzumab
+T43	Temporal 778 794	8 weeks of Day 1
+T46	Reference_point 789 794	Day 1
+T47	Condition 801 805	CTCL
+T48	Procedure 808 813	TSEBT
+T49	Temporal 815 830	within 12 weeks
+T50	Drug 849 864	topical steroid
+T51	Observation 835 845	initiation
+T52	Drug 866 882	nitrogen mustard
+T53	Drug 887 903	topical retinoid
+T54	Temporal 904 918	within 2 weeks
+T56	Temporal 936 960	≥ 4 weeks prior to Day 1
+T57	Reference_point 955 960	Day 1
+T59	Condition 989 1006	infection for HIV
+T60	Condition 1007 1012;989 1002	Hep B infection for
+T61	Condition 1007 1010;1016 1017;989 1002	Hep C infection for
+T62	Condition 1019 1026	HCV ab+
+T63	Qualifier 1035 1039	PCR-
+T64	Condition 1041 1048	HBV ab+
+T65	Qualifier 1057 1063	HBsAg-
+T66	Condition 1067 1083	undetectable DNA
+T68	Condition 1092 1101	infection
+T69	Procedure 1112 1130	systemic treatment
+T70	Qualifier 1102 1130	requiring systemic treatment
+T71	Condition 1145 1155	GI disease
+T72	Qualifier 1133 1144	Significant
+T74	Procedure 1180 1193	bowel surgery
+T75	Procedure 1172 1179;1186 1193	gastric surgery
+T76	Qualifier 1166 1171	major
+T78	Condition 1195 1216	difficulty swallowing
+T79	Condition 1220 1242	malabsorption syndrome
+T81	Procedure 1251 1258	surgery
+T82	Qualifier 1245 1250	Major
+T85	Temporal 1259 1273	within 4 weeks
+T86	Condition 1284 1296	malignancies
+T87	Temporal 1297 1310	within 2 yrs.
+T91	Drug 1364 1381	systemic steroids
+T92	Multiplier 1382 1391	>20 mg QD
+T93	Drug 1392 1402	prednisone
+T94	Observation 1420 1433	Breastfeeding
+T95	Condition 1437 1445	pregnant
+T96	Person 1468 1475	females

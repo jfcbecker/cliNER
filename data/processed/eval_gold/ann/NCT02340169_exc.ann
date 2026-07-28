@@ -1,0 +1,12 @@
+T2	Qualifier 108 123	corticosteroids
+T3	Condition 131 152	drug hypersensitivity
+T4	Condition 131 135;156 167	drug intolerance
+T5	Condition 82 89	Allergy
+T6	Condition 93 104	sensitivity
+T8	Drug 108 123	corticosteroids
+T11	Condition 237 253	adverse reaction
+T12	Qualifier 257 266	Cortrosyn
+T13	Drug 257 266	Cortrosyn
+T14	Procedure 279 292	test reagents
+T15	Qualifier 271 278	similar
+T16	Qualifier 271 292	similar test reagents

@@ -1,0 +1,38 @@
+T3	Drug 612 626	rabies vaccine
+T4	Drug 659 681	rabies immune globulin
+T5	Temporal 578 594	Previous history
+T6	Temporal 629 645	Previous history
+T7	Condition 688 714	major psychiatric disorder
+T8	Qualifier 724 730	severe
+T9	Condition 731 741	depression
+T10	Qualifier 743 749	severe
+T11	Condition 750 766	anxiety disorder
+T12	Condition 768 777	psychosis
+T13	Condition 779 792	schizophrenia
+T14	Condition 800 827	major psychiatric disorders
+T15	Qualifier 794 799	other
+T16	Condition 832 840	seizures
+T17	Qualifier 853 857	mild
+T18	Condition 858 868	depression
+T19	Condition 872 888	anxiety disorder
+T20	Negation 918 921	not
+T21	Qualifier 898 913	well controlled
+T24	Drug 954 976	immunosuppressive drug
+T25	Temporal 977 1001	at the time of the study
+T26	Temporal 1005 1023	30 days previously
+T28	Drug 1025 1041	Topical steroids
+T29	Negation 1047 1050	not
+T30	Condition 1156 1182	immunosuppressive disorder
+T31	Condition 1192 1205	HIV infection
+T32	Condition 1207 1239	common variable immunodeficiency
+T33	Temporal 1241 1247	active
+T34	Condition 1248 1255	cancers
+T35	Procedure 1259 1271	chemotherapy
+T38	Condition 1285 1304	renal insufficiency
+T39	Temporal 1274 1281	History
+T40	Procedure 1318 1326	dialysis
+T41	Mood 1308 1317	requiring
+T45	Condition 1854 1870	adverse reaction
+T46	Temporal 1845 1853	Previous
+T47	Drug 1885 1903	antimalarial drugs
+T48	Qualifier 1904 1922	used in this study

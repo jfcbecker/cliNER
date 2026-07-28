@@ -1,0 +1,14 @@
+T1	Person 35 38	old
+T2	Value 17 34	at least 21 years
+T3	Qualifier 63 69	severe
+T4	Qualifier 71 82	symptomatic
+T5	Condition 110 133	tricuspid regurgitation
+T6	Condition 135 137	TR
+T7	Measurement 84 91	ACC/AHA
+T8	Value 92 99	Stage D
+T9	Procedure 154 171	2D echocardiogram
+T10	Condition 189 199;212 229	peripheral venous congestion
+T11	Condition 204 229	central venous congestion
+T12	Condition 244 265	lower extremity edema
+T13	Condition 270 287	abdominal ascites
+T14	Drug 298 307	diuretics

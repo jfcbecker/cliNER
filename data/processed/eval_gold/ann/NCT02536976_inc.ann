@@ -1,0 +1,29 @@
+T1	Person 0 4	Aged
+T2	Value 5 10	25-80
+T4	Person 94 104	Ambulatory
+T6	Condition 206 208	PD
+T7	Measurement 222 267	United Kingdom Brain Bank diagnostic criteria
+T8	Condition 288 300	micturitions
+T9	Multiplier 277 287;301 313	At least 8 per 24 hours
+T10	Condition 330 346	urgency episodes
+T11	Multiplier 319 329;347 363	At least 3 per 3-day diary.
+T12	Measurement 367 377	MoCA score
+T13	Value 378 395	between 19 and 28
+T14	Procedure 435 454	cognitive enhancers
+T15	Drug 456 465	donepezil
+T16	Drug 467 479	rivastigmine
+T17	Drug 481 490	memantine
+T18	Drug 492 503	galantamine
+T19	Measurement 507 517	MoCA score
+T20	Value 518 535	between 19 and 29
+T26	Drug 1041 1068	antiparkinson's medications
+T27	Temporal 1069 1104	at least 30 days prior to screening
+T28	Reference_point 1095 1104	screening
+T29	Procedure 1191 1210	cognitive enhancers
+T30	Drug 1212 1221	donepezil
+T31	Drug 1223 1235	rivastigmine
+T32	Drug 1237 1246	memantine
+T33	Drug 1248 1259	galantamine
+T35	Qualifier 1273 1284	stable dose
+T36	Temporal 1285 1320	at least 30 days prior to screening
+T37	Reference_point 1311 1320	screening
